@@ -1,0 +1,17 @@
+# Agent role stubs
+roles:
+  planner:
+    description: Maintains high-level goal embeddings and required Holonomy classes
+    tools: [read_invariants, update_latent_memory]
+  coder:
+    description: Produces explicit code changes; may request tunnel steps
+    tools: [edit_code, propose_embedding]
+  reviewer:
+    description: Computes persistence on trajectory diffs and enforces Θ
+    tools: [run_persistence_check, block_commit]
+  architect:
+    description: Owns Mapper graph and long-term structural invariants
+    tools: [update_mapper, declare_invariant]
+  reflection:
+    description: Executes controlled singularity transitions and recovery
+    tools: [enter_tunnel, recover_from_T]

@@ -1,0 +1,15 @@
+# Declared Holonomy invariants for Invaria
+version: 1
+theta_default: 0.92
+critical_features:
+  - id: goal_consistency
+    dimension: 1
+    description: "Primary project goal remains a persistent cycle across agent handoffs"
+    min_persistence: 0.2
+  - id: architecture_constraints
+    dimension: 0
+    description: "Core architectural modules stay in the same connected component"
+    min_persistence: 0.1
+thresholds:
+  bottleneck_max: 0.35
+  h1_survival_min: 0.85

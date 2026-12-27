@@ -1,0 +1,11 @@
+# Topology configuration
+rips:
+  max_edge_length: 2.0
+  max_dimension: 1
+filtering:
+  min_persistence: 0.12
+  theta_default: 0.92
+mapper:
+  # Placeholder for KeplerMapper / giotto parameters
+  n_intervals: 12
+  overlap: 0.4
