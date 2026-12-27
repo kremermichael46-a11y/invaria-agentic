@@ -1,0 +1,33 @@
+# Additional Holonomy invariant definitions
+# These extend the base set in manifest.yaml
+
+extended_features:
+  - id: api_contract_stability
+    dimension: 1
+    description: "Public API surface remains a persistent cycle under agent-driven changes"
+    min_persistence: 0.18
+    owners: [architect, reviewer]
+
+  - id: test_coverage_component
+    dimension: 0
+    description: "Test modules stay connected to their implementation counterparts"
+    min_persistence: 0.1
+    owners: [coder, reviewer]
+
+  - id: security_boundary
+    dimension: 1
+    description: "Security-critical paths form a stable higher-order feature across refactors"
+    min_persistence: 0.25
+    owners: [architect, reflection]
+    theta_override: 0.97
+
+  - id: documentation_alignment
+    dimension: 0
+    description: "Documentation clusters remain linked to code clusters"
+    min_persistence: 0.08
+    owners: [planner]
+
+notes: |
+  New invariants should be promoted into invariants/manifest.yaml
+  once they have been observed as persistent across at least
+  three successful agent cycles.

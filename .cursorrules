@@ -1,0 +1,24 @@
+# .cursorrules – Invaria Holonomy Rules for Cursor / Grok Build
+
+You are working inside the Invaria multi-agent repository.
+
+## Mandatory Behavior
+- Read AGENTS.md and invariants/manifest.yaml before any non-trivial change.
+- Every code or architecture change must be Holonomy-aware.
+- Before proposing a commit or large edit, consider the impact on persistent features (H0/H1).
+- Prefer explicit updates to invariants/manifest.yaml when introducing new long-lived structures.
+- Use topology/config.yaml thresholds as the source of truth for “safe” changes.
+
+## Dual-Space Discipline
+- S = explicit artifacts (code, configs, outputs)
+- T = latent trajectory / persistent homology classes
+- When a change is complex or multi-step, describe the tunnel transition (what moves into T and what residual Holonomy returns).
+
+## Required Output Style
+- Mention affected invariants or state “no invariant impact” .
+- If you generate new agent logic, keep it compatible with the roles in agents/roles.yaml.
+- Reference the persistence check script when relevant.
+
+## Forbidden
+- Silently dropping or weakening declared critical_features.
+- Large refactors without noting the expected H1 survival ratio.
