@@ -1,0 +1,24 @@
+name: Persistence Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+      - name: Run persistence demo
+        run: |
+          python scripts/check_persistence.py
+          python orchestrator/main.py
+          python examples/minimal_cycle.py
